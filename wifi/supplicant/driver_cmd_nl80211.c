@@ -16,10 +16,13 @@
 #include "includes.h"
 #include <sys/ioctl.h>
 #include <net/if.h>
+#include <netlink/msg.h>
+#include <netlink/attr.h>
 
 #include "common.h"
 #include "linux_ioctl.h"
 #include "driver_nl80211.h"
+#include "android_drv.h"
 #include "wpa_supplicant_i.h"
 
 /*
