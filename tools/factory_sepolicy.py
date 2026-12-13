@@ -305,7 +305,12 @@ def filter_ctx(name, outname):
             continue
         if s.split()[0] in skip:
             continue
-        if ctx_type(s.split()[-1]) in T:
+        t = ctx_type(s.split()[-1])
+        # Device nodes the factory labelled with AOSP types (for example the
+        # by-name block links as boot_block_device and recovery_block_device)
+        # are kept with the rest.
+        if t in T or (name == 'vendor_file_contexts' and
+                      s.startswith('/dev/') and t in aosp_names):
             keep.append(re.sub(r'\s+', ' ', s))
     with open(os.path.join(OUT, outname), 'w') as f:
         f.write(HEADER + '\n'.join(dedup(keep)) + '\n')
