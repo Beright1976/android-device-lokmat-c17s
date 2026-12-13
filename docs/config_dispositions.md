@@ -12,7 +12,16 @@
 | `android.hardware.sensor.stepcounter.xml`, `stepdetector.xml` | Not carried: this build has no sensors HAL (`vintf_dispositions.md`, sensors 2.0) |
 | `pms_sysapp_removable_system_list.txt`, `pms_sysapp_removable_vendor_list.txt` | Not carried: no AOSP 10 reader |
 
-Open boundary: `handheld_core_hardware.xml` (factory and AOSP, identical) declares `android.hardware.sensor.accelerometer` and `android.hardware.sensor.compass`; no sensors HAL serves them in this build.
+`handheld_core_hardware.xml` (factory and AOSP, identical) declares `android.hardware.sensor.accelerometer` and `android.hardware.sensor.compass`. `configs/permissions/c17s_unavailable_features.xml` removes both through AOSP `<unavailable-feature>` (`SystemConfig.java:629-641`, applied after all files are read at `:976-978`).
+
+Sensor evidence (hardware Twin):
+
+- Factory live sensor list (`live_capture_C17S/sec07_coprocessor_sensors_stylus/03_dumpsys_sensorservice.txt@L8-L32`): 10 sensors, all vendor MTK: ACCELEROMETER, LIGHT, PRESSURE, AMBIENT_TEMPERATURE, STEP_DETECTOR, STEP_COUNTER, HEART_RATE, TILT_DETECTOR, HEART_BEAT, STEP_DETECTOR_WAKEUP. No magnetometer.
+- Factory kernel configuration (`live_capture_C17S/sec01_silicon_platform/08_kernel_config.txt`): `CONFIG_CUSTOM_KERNEL_MAGNETOMETER` not set (L1422); `CONFIG_CUSTOM_KERNEL_ACCELEROMETER=y` (L1404) with no accelerometer chip driver set; `CONFIG_SENSORS_WIITE_CORP_PIX_MCU=y` (L1811).
+- Factory live I2C devices (`live_capture_C17S/sec04_interconnects_buses_dma/01_bus_device_driver_devicetree_map.txt@L84-L97`): no accelerometer or magnetometer on an application-processor I2C bus. The companion MCU is at 4-0050 (driver `wiite_corp`).
+- Factory kernel symbols (`c17s_HW_Database_shard_logs_and_kallsyms_part01.txt`): `nrf_ctrl_acc_register`, `nrf_ctrl_gsensor_get_data`, `nrf_ctrl_step_c_get_data`, `nrf_ctrl_baro_get_data`, `nrf_ctrl_tilt_*`, `nrf_ctrl_hrs_*` and others, next to `acc_driver_add` and `acc_data_report` of the MTK sensors-1.0 framework.
+
+Compass: no magnetometer exists in the factory build. Accelerometer: present and working in the factory build; its data reached Android from the PixArt companion MCU through the Wiite `nrf_ctrl` kernel bridge into MTK sensors-1.0. The clean kernel has the sensors-1.0 framework (`CONFIG_CUSTOM_KERNEL_ACCELEROMETER=y`, `CONFIG_CUSTOM_KERNEL_STEP_COUNTER=y`) and no bridge. The accelerometer line is removed when a clean bridge and sensors HAL serve it.
 
 ## Input
 
