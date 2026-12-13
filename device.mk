@@ -34,6 +34,43 @@ PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/rootdir/etc/init/init.c17s.power.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/init.c17s.power.rc \
     $(LOCAL_PATH)/rootdir/etc/init/init.c17s.media.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/init.c17s.media.rc
 
+# HAL services built from AOSP source. Each one replaces the factory binary
+# of the same name (docs/vintf_dispositions.md); the graphics, vibrator and
+# audio services load retained factory modules or AOSP modules below.
+PRODUCT_PACKAGES += \
+    android.hardware.cas@1.1-service \
+    android.hardware.configstore@1.1-service \
+    android.hardware.drm@1.0-impl \
+    android.hardware.drm@1.0-service \
+    android.hardware.drm@1.2-service.clearkey \
+    android.hardware.graphics.allocator@2.0-impl \
+    android.hardware.graphics.allocator@2.0-service \
+    android.hardware.graphics.composer@2.1-impl \
+    android.hardware.graphics.composer@2.1-service \
+    android.hardware.graphics.mapper@2.0-impl-2.1 \
+    android.hardware.health@2.0-service \
+    android.hardware.keymaster@4.0-service \
+    android.hardware.vibrator@1.0-impl \
+    android.hardware.vibrator@1.0-service \
+    vibrator.default \
+    hostapd
+
+# Audio: effects HAL and the AOSP modules and effect libraries named by the
+# retained factory audio_policy_configuration.xml and audio_effects.xml.
+PRODUCT_PACKAGES += \
+    android.hardware.audio.effect@5.0-impl \
+    audio.a2dp.default \
+    audio.bluetooth.default \
+    audio.r_submix.default \
+    audio.usb.default \
+    libaudiopreprocessing \
+    libbundlewrapper \
+    libdownmix \
+    libdynproc \
+    libldnhncr \
+    libreverbwrapper \
+    libvisualizer
+
 # Display: 480x640 panel, factory ro.sf.lcd_density=160 (mdpi).
 PRODUCT_AAPT_CONFIG := normal mdpi
 PRODUCT_AAPT_PREF_CONFIG := mdpi
