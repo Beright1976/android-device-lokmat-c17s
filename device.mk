@@ -86,5 +86,9 @@ PRODUCT_PACKAGES += \
 PRODUCT_AAPT_CONFIG := normal mdpi
 PRODUCT_AAPT_PREF_CONFIG := mdpi
 
+# Factory properties and system sounds (properties.mk, sounds.mk).
+$(call inherit-product, $(LOCAL_PATH)/properties.mk)
+$(call inherit-product, $(LOCAL_PATH)/sounds.mk)
+
 # Retained factory vendor files (audited extraction in vendor/lokmat/c17s).
 $(call inherit-product, vendor/lokmat/c17s/c17s-vendor.mk)

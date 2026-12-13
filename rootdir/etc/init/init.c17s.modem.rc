@@ -20,6 +20,9 @@ on post-fs-data
 on init
     setprop ro.vendor.net.upload.benchmark.default blocking
     restart volte_md_status
+    # Factory system/build.prop value. It holds a space, which
+    # PRODUCT_PROPERTY_OVERRIDES cannot carry (properties.mk).
+    setprop vendor.rild.libargs "-d /dev/ttyC0"
 
 service nvram_daemon /vendor/bin/nvram_daemon
     class core
