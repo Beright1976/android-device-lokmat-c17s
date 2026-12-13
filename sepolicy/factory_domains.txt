@@ -1,0 +1,40 @@
+# Retained factory executables (vendor tree), by factory SELinux domain.
+# Lines "aosp <domain>": AOSP services that load retained factory modules.
+mtk_hal_gpu
+mtk_hal_audio
+mtk_hal_bluetooth
+mtk_wmt_launcher
+wmt_loader
+mtk_hal_gnss
+lbs_hidl_service
+mnld
+mtk_agpsd
+ccci_fsd
+ccci_mdinit
+ccci_rpcd
+gsm0710muxd
+rild
+nvram_agent_binder
+vtservice_hidl
+ipsec_mon
+netdagent
+nvram_daemon
+volte_imcb
+volte_imsm_93
+volte_md_status
+volte_stack
+volte_ua
+wfca
+mtk_hal_camera
+fuelgauged
+fuelgauged_nvram
+mtk_hal_power
+thermal
+thermal_manager
+thermalloadalgod
+mtk_hal_mms
+mtk_hal_pq
+aosp hal_graphics_allocator_default   # gralloc.mt6765
+aosp hal_graphics_composer_default    # hwcomposer.mt6765
+aosp hal_wifi                         # Wi-Fi HAL (factory: on /dev/wmtWifi)
+aosp hal_thermal_default              # thermal HAL (factory: /proc/mtktz, /proc/stat)

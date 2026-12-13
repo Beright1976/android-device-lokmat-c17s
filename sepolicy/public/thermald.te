@@ -1,0 +1,4 @@
+# thermald (thermald/): userspace end of the MediaTek thermal cooler signals.
+# Public so that the vendor policy can grant it /proc/driver/thermal.
+type thermald, domain;
+type thermald_exec, system_file_type, exec_type, file_type;

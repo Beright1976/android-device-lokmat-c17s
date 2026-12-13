@@ -1,0 +1,14 @@
+typeattribute thermald coredomain;
+init_daemon_domain(thermald)
+
+# Interface state: /sys/class/net/<if>/operstate.
+r_dir_file(thermald, sysfs_net)
+
+# Wi-Fi egress limit: /system/bin/tc through liblogwrap (pty), with
+# CAP_NET_ADMIN from group net_admin.
+allow thermald system_file:file { execute_no_trans };
+allow thermald ptmx_device:chr_file rw_file_perms;
+allow thermald devpts:chr_file rw_file_perms;
+allow thermald self:capability net_admin;
+allow thermald self:netlink_route_socket { create_socket_perms_no_ioctl nlmsg_read nlmsg_write };
+r_dir_file(thermald, proc_net_type)

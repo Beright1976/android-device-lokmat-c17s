@@ -1,0 +1,5 @@
+# thermald (thermald/) writes its pid to /proc/driver/thermal/clsd_pid,
+# clmutt_tmd_pid and clwmtx_pid. proc_thermal is the factory label of
+# /proc/driver/thermal (factory/genfs_contexts).
+allow thermald proc_thermal:dir search;
+allow thermald proc_thermal:file { getattr open write };
