@@ -197,3 +197,20 @@ BOARD_BLUETOOTH_BDROID_BUILDCFG_INCLUDE_DIR := $(DEVICE_PATH)/bluetooth
 # AOSP hostapd over nl80211 with no driver private library, as the factory
 # /vendor/bin/hw/hostapd (DT_NEEDED has no private library; "driver=nl80211").
 BOARD_HOSTAPD_DRIVER := NL80211
+
+# Wi-Fi HAL: AOSP libwifi-hal with the device's vendor part (wifi/hal) and the
+# AOSP 1.3 service (wifi/service). Driver control as in the factory
+# libwifi-hal.so: the gen4m wmt_chrdev_wifi node takes "1"/"0" and, for
+# firmware paths, "STA"/"AP"/"P2P".
+BOARD_WLAN_DEVICE := MediaTek
+WIFI_DRIVER_STATE_CTRL_PARAM := /dev/wmtWifi
+WIFI_DRIVER_STATE_ON := 1
+WIFI_DRIVER_STATE_OFF := 0
+WIFI_DRIVER_FW_PATH_PARAM := /dev/wmtWifi
+WIFI_DRIVER_FW_PATH_STA := STA
+WIFI_DRIVER_FW_PATH_AP := AP
+WIFI_DRIVER_FW_PATH_P2P := P2P
+# One chip mode (id 3) with one STA, one AP and one P2P interface, as the
+# factory service (its feature-flags initializer; "Configured chip in mode 3"
+# in the factory log).
+WIFI_HAL_INTERFACE_COMBINATIONS := {{{STA}, 1}, {{AP}, 1}, {{P2P}, 1}}

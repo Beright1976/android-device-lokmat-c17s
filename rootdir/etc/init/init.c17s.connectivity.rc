@@ -2,6 +2,8 @@
 # Service definitions are the factory definitions (factory
 # /vendor/etc/init/init_connectivity.rc, hw/init.connectivity.rc,
 # android.hardware.*-mediatek.rc, lbs_hidl_service.rc, mtk_agpsd_p.rc).
+# The Wi-Fi HAL service (vendor.wifi_hal_legacy) is defined by the init script
+# of the AOSP service built in wifi/service.
 
 on post-fs-data
     mkdir /data/vendor/stp_dump 0755 system system
@@ -24,15 +26,6 @@ service wmt_launcher /vendor/bin/wmt_launcher -p /vendor/firmware/ -o 1
     class early_hal
     user system
     group system
-
-service vendor.wifi_hal_legacy /vendor/bin/hw/android.hardware.wifi@1.0-service-lazy-mediatek
-    interface android.hardware.wifi@1.0::IWifi default
-    oneshot
-    disabled
-    class hal
-    capabilities NET_ADMIN NET_RAW SYS_MODULE
-    user wifi
-    group wifi gps
 
 service wpa_supplicant /vendor/bin/hw/wpa_supplicant \
     -g@android:wpa_wlan0

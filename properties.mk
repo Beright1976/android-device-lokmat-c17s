@@ -68,7 +68,10 @@ PRODUCT_PROPERTY_OVERRIDES += \
     persist.vendor.camera3.pipeline.bufnum.min.low_ram.fdyuv=6
 
 # Connectivity (factory vendor/build.prop; wifi.* from factory system/build.prop,
-# read by the retained MTK Wi-Fi HAL). GPS (read by mnld and mtk_agpsd).
+# read by the Wi-Fi HAL service and WifiNative). GPS (read by mnld and
+# mtk_agpsd). The factory wifi.tethering.interface and
+# ro.vendor.wifi.sap.interface (ap0) have no reader in this build; the ap0
+# name is in wifi/service.
 PRODUCT_PROPERTY_OVERRIDES += \
     persist.vendor.connsys.chipid=-1 \
     persist.vendor.connsys.patch.version=-1 \

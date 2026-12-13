@@ -15,7 +15,6 @@ sepolicy 29.0), the factory gpu fragment, factory
 | gnss 1.1, 2.0 | android.hardware.gnss@2.0-service-mediatek |
 | power 1.3, mediatek power 2.1, mediatek mtkpower 1.0 | vendor.mediatek.hardware.mtkpower@1.0-service |
 | radio 1.4 (slot1, imsAospSlot1, se1, em1), ISap 1.2 slot1, radio.config 1.1, mediatek mtkradioex 1.5, mediatek radio_op 2.0 | mtkfusionrild |
-| wifi 1.3 | android.hardware.wifi@1.0-service-lazy-mediatek |
 | wifi.supplicant 1.2, mediatek wifi.supplicant 2.0 | wpa_supplicant (factory build) |
 | mediatek lbs 1.0 | lbs_hidl_service |
 | mediatek mms 1.3, pq 2.3, gpu 1.0, nvram 1.1, netdagent 1.0, videotelephony 1.0 | the factory service of the same name |
@@ -31,6 +30,7 @@ sepolicy 29.0), the factory gpu fragment, factory
 | keymaster 4.0 | android.hardware.keymaster@4.0-service (software, SecurityLevel::SOFTWARE) | Binary of the same name |
 | vibrator 1.0 | android.hardware.vibrator@1.0-service with vibrator.default (drives /sys/class/leds/vibrator) | Binaries of the same name |
 | wifi.hostapd 1.1 | hostapd (external/wpa_supplicant_8) | Binary of the same name |
+| wifi 1.3 | android.hardware.wifi@1.0-service-lazy, built from the device copy of hardware/interfaces/wifi/1.3/default (wifi/service; only change: AP interface named ap0) with libwifi-hal and the device vendor part libwifi-hal-mt66xx (wifi/hal) | android.hardware.wifi@1.0-service-lazy-mediatek with /vendor/lib64/libwifi-hal.so (both excluded in the vendor tree) |
 | cas 1.1 | android.hardware.cas@1.1-service (installs its own manifest fragment) | Binary and fragment of the same name |
 | usb 1.0 | android.hardware.usb@1.0-service: reads and switches roles through /sys/class/dual_role_usb, the interface the musb driver registers (dual-role-usb20; kernel drivers/misc/mediatek/usb20/mtk_dual_role.c) | android.hardware.usb@1.1-service-mediatek (excluded in the vendor tree) over the same dual-role-usb20 node. USB HAL 1.1 adds only the PortStatus_1_1 supportedModes and currentMode fields (hardware/interfaces/usb/1.1/types.hal:44-60); the device has one musb OTG port and no Type-C controller (CONFIG_TCPC_CLASS and CONFIG_MTK_USB_TYPEC not set) |
 
