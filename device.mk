@@ -62,9 +62,12 @@ PRODUCT_PACKAGES += \
     android.hardware.light@2.0-service.c17s \
     android.hardware.thermal@1.0-service.c17s
 
-# Wi-Fi HAL service built from the AOSP source (wifi/service).
+# Wi-Fi HAL service built from the AOSP source (wifi/service); AOSP
+# wpa_supplicant (with wifi/supplicant) and hostapd.
 PRODUCT_PACKAGES += \
-    android.hardware.wifi@1.0-service-lazy.c17s
+    android.hardware.wifi@1.0-service-lazy.c17s \
+    hostapd \
+    wpa_supplicant
 
 # Userspace end of the MediaTek thermal cooler signals (thermald/).
 PRODUCT_PACKAGES += \

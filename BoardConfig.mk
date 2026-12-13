@@ -204,8 +204,13 @@ NUM_FRAMEBUFFER_SURFACE_BUFFERS := 3
 # Default Bluetooth adapter name (bluetooth/bdroid_buildcfg.h).
 BOARD_BLUETOOTH_BDROID_BUILDCFG_INCLUDE_DIR := $(DEVICE_PATH)/bluetooth
 
-# AOSP hostapd over nl80211 with no driver private library, as the factory
-# /vendor/bin/hw/hostapd (DT_NEEDED has no private library; "driver=nl80211").
+# AOSP wpa_supplicant and hostapd over nl80211. The supplicant links the
+# device's gen4m driver-command library (wifi/supplicant); hostapd has none,
+# as the factory /vendor/bin/hw/hostapd (DT_NEEDED has no private library;
+# "driver=nl80211").
+WPA_SUPPLICANT_VERSION := VER_0_8_X
+BOARD_WPA_SUPPLICANT_DRIVER := NL80211
+BOARD_WPA_SUPPLICANT_PRIVATE_LIB := lib_driver_cmd_mt66xx
 BOARD_HOSTAPD_DRIVER := NL80211
 
 # Wi-Fi HAL: AOSP libwifi-hal with the device's vendor part (wifi/hal) and the
