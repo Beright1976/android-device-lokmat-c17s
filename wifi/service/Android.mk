@@ -14,9 +14,8 @@
 # limitations under the License.
 
 # AOSP hardware/interfaces/wifi/1.3/default, lazy service only, built from the
-# device copy (see README.md). The binary and init script keep the AOSP names
-# and path, so the AOSP SELinux label applies; the module names differ from the
-# AOSP ones, which are not installed in this product.
+# device copy (see README.md). AOSP 10 always defines its own modules and their
+# install paths, so this copy uses names ending in .c17s.
 
 LOCAL_PATH := $(call my-dir)
 
@@ -66,7 +65,6 @@ include $(BUILD_STATIC_LIBRARY)
 
 include $(CLEAR_VARS)
 LOCAL_MODULE := android.hardware.wifi@1.0-service-lazy.c17s
-LOCAL_MODULE_STEM := android.hardware.wifi@1.0-service-lazy
 LOCAL_CFLAGS := -DLAZY_SERVICE
 LOCAL_MODULE_RELATIVE_PATH := hw
 LOCAL_PROPRIETARY_MODULE := true
@@ -89,5 +87,5 @@ LOCAL_SHARED_LIBRARIES := \
     android.hardware.wifi@1.3
 LOCAL_STATIC_LIBRARIES := \
     android.hardware.wifi@1.0-service-lib.c17s
-LOCAL_INIT_RC := android.hardware.wifi@1.0-service-lazy.rc
+LOCAL_INIT_RC := android.hardware.wifi@1.0-service-lazy.c17s.rc
 include $(BUILD_EXECUTABLE)

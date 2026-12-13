@@ -72,7 +72,7 @@ which AOSP `libwifi-hal` builds from the `BoardConfig.mk` values
 (`WIFI_DRIVER_STATE_CTRL_PARAM` and `WIFI_DRIVER_FW_PATH_PARAM` on
 `/dev/wmtWifi`).
 
-## service/: android.hardware.wifi@1.0-service-lazy
+## service/: android.hardware.wifi@1.0-service-lazy.c17s
 
 A copy of AOSP `hardware/interfaces/wifi/1.3/default` at
 `181998c1ed1fe27e86c835ca40ff9d07a4530f9e` (sources and the lazy init script;
@@ -80,9 +80,12 @@ the unit tests and the non-lazy daemon are not copied). Every file is
 unchanged except `wifi_chip.cpp`, where `allocateApIfaceName()` returns `ap0`
 with the factory service's log line. The factory service is this AOSP service
 with that change (`allocateApIfaceName` at `0x2bea8`); the gen4m driver's soft
-AP netdev is `ap0` (factory log: "Adding interface handle for ap0"). The
-installed binary, init script and SELinux label are the AOSP ones; the module
-names end in `.c17s` because the AOSP modules of the same names always exist.
+AP netdev is `ap0` (factory log: "Adding interface handle for ap0"). AOSP 10
+always defines its own modules and their install paths, so the binary
+(`/vendor/bin/hw/android.hardware.wifi@1.0-service-lazy.c17s`), its init script
+and the static library are named with `.c17s`; the init script differs from the
+AOSP one only in that path, and the binary is labelled `hal_wifi_default_exec`
+in the device `sepolicy/file_contexts`.
 
 Chip mode: `WIFI_HAL_INTERFACE_COMBINATIONS := {{{STA}, 1}, {{AP}, 1}, {{P2P}, 1}}`
 in `BoardConfig.mk`. The factory service's feature-flags initializer builds one

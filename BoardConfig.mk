@@ -72,6 +72,7 @@ BOARD_KERNEL_CMDLINE := bootopt=64S3,32N2,64N2
 # SELinux runs permissive for bring-up only; this line is removed when the
 # policy is switched to enforcing.
 BOARD_KERNEL_CMDLINE += androidboot.selinux=permissive
+BOARD_VENDOR_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/vendor
 
 BOARD_MKBOOTIMG_ARGS := \
     --kernel_offset $(BOARD_KERNEL_OFFSET) \

@@ -1,0 +1,2 @@
+# Executables built in this device tree.
+/(vendor|system/vendor)/bin/hw/android\.hardware\.wifi@1\.0-service-lazy\.c17s    u:object_r:hal_wifi_default_exec:s0
