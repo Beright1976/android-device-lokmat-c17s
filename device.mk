@@ -62,6 +62,10 @@ PRODUCT_PACKAGES += \
     android.hardware.light@2.0-service.c17s \
     android.hardware.thermal@1.0-service.c17s
 
+# Userspace end of the MediaTek thermal cooler signals (thermald/).
+PRODUCT_PACKAGES += \
+    thermald
+
 # Audio: effects HAL and the AOSP modules and effect libraries named by the
 # retained factory audio_policy_configuration.xml and audio_effects.xml.
 PRODUCT_PACKAGES += \

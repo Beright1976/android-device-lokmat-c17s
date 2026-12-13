@@ -1,0 +1,13 @@
+// Userspace end of the MediaTek thermal cooler signal protocol for the
+// C17S. Replaces the factory /system/bin/thermald; see README.md.
+
+cc_binary {
+    name: "thermald",
+    init_rc: ["thermald.rc"],
+    srcs: ["thermald.cpp"],
+    cflags: ["-Wall", "-Werror"],
+    shared_libs: [
+        "liblog",
+        "liblogwrap",
+    ],
+}

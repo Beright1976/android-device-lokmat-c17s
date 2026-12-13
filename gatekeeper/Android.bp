@@ -34,5 +34,9 @@ cc_binary {
 
     static_libs: ["libscrypt_static"],
 
+    // system/gatekeeper/include/gatekeeper/gatekeeper.h includes
+    // hardware/hw_auth_token.h, which libgatekeeper does not export in AOSP 10.
+    header_libs: ["libhardware_headers"],
+
     vintf_fragments: ["android.hardware.gatekeeper@1.0-service.software.xml"],
 }
