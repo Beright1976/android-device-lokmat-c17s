@@ -32,15 +32,15 @@ sepolicy 29.0), the factory gpu fragment, factory
 | vibrator 1.0 | android.hardware.vibrator@1.0-service with vibrator.default (drives /sys/class/leds/vibrator) | Binaries of the same name |
 | wifi.hostapd 1.1 | hostapd (external/wpa_supplicant_8) | Binary of the same name |
 | cas 1.1 | android.hardware.cas@1.1-service (installs its own manifest fragment) | Binary and fragment of the same name |
+| usb 1.0 | android.hardware.usb@1.0-service: reads and switches roles through /sys/class/dual_role_usb, the interface the musb driver registers (dual-role-usb20; kernel drivers/misc/mediatek/usb20/mtk_dual_role.c) | android.hardware.usb@1.1-service-mediatek (excluded in the vendor tree) over the same dual-role-usb20 node. USB HAL 1.1 adds only the PortStatus_1_1 supportedModes and currentMode fields (hardware/interfaces/usb/1.1/types.hal:44-60); the device has one musb OTG port and no Type-C controller (CONFIG_TCPC_CLASS and CONFIG_MTK_USB_TYPEC not set) |
 
 ## Served by clean implementations in this tree (each declares its own fragment)
 
-| HAL | Factory |
+| HAL and module | Factory |
 | :--- | :--- |
-| gatekeeper 1.0 | android.hardware.gatekeeper@1.0-service over the closed MTK gatekeeper.default / libSoftGatekeeper.so |
-| light 2.0 | android.hardware.light@2.0-service-mediatek (excluded in the vendor tree) |
-| thermal | android.hardware.thermal@1.0-service over the closed thermal.mt6765 module (excluded in the vendor tree) |
-| usb 1.1 | android.hardware.usb@1.1-service-mediatek (excluded in the vendor tree) |
+| gatekeeper 1.0: android.hardware.gatekeeper@1.0-service.software (gatekeeper/) | android.hardware.gatekeeper@1.0-service over the closed MTK software gatekeeper.default and libSoftGatekeeper.so |
+| light 2.0: android.hardware.light@2.0-service.c17s (light/) | android.hardware.light@2.0-service-mediatek and lights.mt6765 (excluded in the vendor tree) |
+| thermal 1.0: android.hardware.thermal@1.0-service.c17s (thermal/) | android.hardware.thermal@1.0-service over the closed thermal.mt6765 module (excluded in the vendor tree); same sensors, sources and thresholds (thermal/README.md) |
 
 ## Not carried
 

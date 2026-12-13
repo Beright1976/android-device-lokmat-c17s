@@ -52,8 +52,15 @@ PRODUCT_PACKAGES += \
     android.hardware.keymaster@4.0-service \
     android.hardware.vibrator@1.0-impl \
     android.hardware.vibrator@1.0-service \
+    android.hardware.usb@1.0-service \
     vibrator.default \
     hostapd
+
+# HALs written for this device (gatekeeper/, light/, thermal/).
+PRODUCT_PACKAGES += \
+    android.hardware.gatekeeper@1.0-service.software \
+    android.hardware.light@2.0-service.c17s \
+    android.hardware.thermal@1.0-service.c17s
 
 # Audio: effects HAL and the AOSP modules and effect libraries named by the
 # retained factory audio_policy_configuration.xml and audio_effects.xml.

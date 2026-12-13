@@ -1,0 +1,27 @@
+// Light HAL for the LOKMAT APPLLP 5 MAX (C17S): LCD backlight only.
+// Replaces the factory android.hardware.light@2.0-service-mediatek and
+// closed lights.mt6765 module (vendor tree exclusions). The factory light
+// inventory is lcd-backlight, mt6370_pmu_bled and vibrator; there are no
+// notification, button or keyboard LEDs.
+
+cc_binary {
+    name: "android.hardware.light@2.0-service.c17s",
+    defaults: ["hidl_defaults"],
+    relative_install_path: "hw",
+    vendor: true,
+    init_rc: ["android.hardware.light@2.0-service.c17s.rc"],
+    vintf_fragments: ["android.hardware.light@2.0-service.c17s.xml"],
+
+    srcs: [
+        "Light.cpp",
+        "service.cpp",
+    ],
+
+    shared_libs: [
+        "android.hardware.light@2.0",
+        "libbase",
+        "libhidlbase",
+        "libhidltransport",
+        "libutils",
+    ],
+}
