@@ -1,0 +1,193 @@
+# LOKMAT APPLLP 5 MAX (C17S) cellular services: CCCI, NVRAM, RIL, IMS/VoLTE, ePDG.
+# Service definitions are the factory definitions (factory /vendor/etc/init/
+# init.ccci*.rc, nvram_daemon.rc, vendor.mediatek.hardware.nvram@1.1-sevice.rc,
+# gsm0710muxd.rc, mtkrild.rc, init.volte_*.rc, init.vtservice_hidl.rc,
+# init.wfca.rc, ipsec_mon.rc, netdagent.rc). Only modem 1 (md1img) exists on
+# this device; the factory md3 instances (ccci3_mdinit, vendor.ccci3_fsd) are
+# not carried.
+
+on post-fs-data
+    mkdir /mnt/vendor/nvdata/md 0770 root system
+    chown radio radio /sys/kernel/ccci/boot
+    mkdir /data/vendor/ccci_cfg 0770 system radio
+    restorecon /data/vendor/ccci_cfg
+    mkdir /data/vendor/mdlpm 0770 system radio
+    restorecon /data/vendor/mdlpm
+    restorecon_recursive /mnt/vendor/protect_f
+    restorecon_recursive /mnt/vendor/protect_s
+    mkdir /data/vendor/radio 0771 radio radio
+
+on init
+    setprop ro.vendor.net.upload.benchmark.default blocking
+    restart volte_md_status
+
+service nvram_daemon /vendor/bin/nvram_daemon
+    class core
+    user root
+    group system radio wifi audio bluetooth media
+    oneshot
+
+service nvram-hidl-1-1 /vendor/bin/hw/vendor.mediatek.hardware.nvram@1.1-service
+    class hal
+    user root
+    group system bluetooth media audio radio
+
+service ccci_mdinit /vendor/bin/ccci_mdinit 0
+    user system
+    group radio system
+    class core
+    oneshot
+
+service vendor.ccci_fsd /vendor/bin/ccci_fsd 0
+    user radio
+    group radio system root
+    class core
+    priority -20
+    ioprio rt 4
+    oneshot
+
+service vendor.ccci_rpcd /vendor/bin/ccci_rpcd 0
+    user radio
+    group radio system
+    class core
+    oneshot
+
+service vendor.gsm0710muxd /vendor/bin/gsm0710muxd -s /dev/ttyC0 -f 512 -n 8 -m basic
+    class main
+    user root
+    group radio cache inet misc
+    disabled
+    oneshot
+
+service vendor.ril-daemon-mtk /vendor/bin/hw/mtkfusionrild -l libmtk-ril.so
+    class main
+    socket sap_uim_socket1 stream 660 bluetooth bluetooth
+    socket rild-oem stream 660 radio system
+    socket volte_imsvt1 stream 660 root radio
+    socket rild-atci stream 660 root radio
+    user radio
+    group radio cache inet misc audio log readproc wakelock sdcard_r sdcard_rw system
+    capabilities BLOCK_SUSPEND NET_ADMIN NET_RAW
+    oneshot
+    disabled
+
+on property:vendor.ril.mtk=1
+    start vendor.ril-daemon-mtk
+
+on property:vold.decrypt=trigger_restart_framework
+    start vendor.ril-daemon-mtk
+
+service volte_md_status /vendor/bin/volte_md_status
+    class core
+    user root
+    group radio log system
+    oneshot
+    disabled
+
+service volte_imsm_93 /vendor/bin/volte_imsm_93
+    class main
+    user root
+    group radio cache inet misc log system wifi
+    oneshot
+    disabled
+
+service vendor.volte_stack /vendor/bin/volte_stack
+    class main
+    socket volte_stack stream 660 root system
+    user root
+    group system log inet radio
+    oneshot
+    disabled
+
+service vendor.volte_ua /vendor/bin/volte_ua
+    class main
+    socket volte_ua stream 660 root system
+    user root
+    group system log inet radio net_admin root
+    oneshot
+    disabled
+
+service vendor.volte_imcb /vendor/bin/volte_imcb
+    class main
+    socket volte_imsa1 stream 660 root radio
+    socket volte_imsa2 stream 660 root radio
+    socket volte_ut stream 660 root radio
+    user root
+    group system log inet radio
+    oneshot
+    disabled
+
+on property:vendor.volte_md_status=ready
+    restart volte_imsm_93
+    restart vendor.volte_stack
+    restart vendor.volte_ua
+    restart vendor.volte_imcb
+
+on property:vendor.volte_md_status=reset
+    rm /dev/radio/pttyims
+    rm /dev/radio/ptty2ims
+    rm /dev/radio/ptty3ims
+    rm /dev/radio/ptty4ims
+    stop vendor.volte_imcb
+    stop vendor.volte_ua
+    stop vendor.volte_stack
+    stop volte_imsm_93
+
+on property:vendor.volte_md_status=stop
+    rm /dev/radio/pttyims
+    rm /dev/radio/ptty2ims
+    rm /dev/radio/ptty3ims
+    rm /dev/radio/ptty4ims
+    stop vendor.volte_imcb
+    stop vendor.volte_ua
+    stop vendor.volte_stack
+    stop volte_imsm_93
+
+on property:vendor.volte_md_status=flightmode
+    rm /dev/radio/pttyims
+    rm /dev/radio/ptty2ims
+    rm /dev/radio/ptty3ims
+    rm /dev/radio/ptty4ims
+    stop vendor.volte_imcb
+    stop vendor.volte_ua
+    stop vendor.volte_stack
+    stop volte_imsm_93
+
+on property:vendor.volte_md_status=exception
+    rm /dev/radio/pttyims
+    rm /dev/radio/ptty2ims
+    rm /dev/radio/ptty3ims
+    rm /dev/radio/ptty4ims
+    stop vendor.volte_imcb
+    stop vendor.volte_ua
+    stop vendor.volte_stack
+    stop volte_imsm_93
+
+service vtservice_hidl /vendor/bin/hw/vtservice_hidl
+    class hal
+    socket volte_vt stream 660 root system
+    user system
+    group system camera graphics inet net_admin net_raw media sdcard_rw radio sdcard_r media_rw
+    ioprio rt 4
+
+service wfca /vendor/bin/wfca
+    class core
+    socket wfca stream 660 root system
+    socket wfca_rds stream 660 root system
+    user root
+    group system log inet radio net_admin root
+
+service ipsec_mon /vendor/bin/ipsec_mon
+    class main
+    user system
+    group net_admin net_raw system misc
+    capabilities NET_ADMIN NET_RAW
+
+service netdagent /vendor/bin/netdagent
+    class late_start
+    user system
+    group net_admin net_raw system misc
+    capabilities NET_ADMIN NET_RAW
+
+on property:persist.vendor.operator.optr=OP12
+    write /proc/sys/net/optr 12

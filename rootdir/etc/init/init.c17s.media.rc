@@ -1,0 +1,38 @@
+# LOKMAT APPLLP 5 MAX (C17S) graphics, display, audio and camera services.
+# Service definitions are the factory definitions (factory /vendor/etc/init/
+# vendor.mediatek.hardware.gpu@1.0-service.rc, vendor.mediatek.hardware.pq@2.2-service.rc,
+# vendor.mediatek.hardware.mms@1.3-service.rc,
+# android.hardware.audio@5.0-service-mediatek.rc, camerahalserver.rc).
+
+service gpu-1-0 /vendor/bin/hw/vendor.mediatek.hardware.gpu@1.0-service
+    class hal
+    user system
+    group system graphics
+
+service pq-2-2 /vendor/bin/hw/vendor.mediatek.hardware.pq@2.2-service
+    class main
+    user system
+    group system graphics
+
+service mms-1-3 /vendor/bin/hw/vendor.mediatek.hardware.mms@1.3-service
+    class main
+    user system
+    group system graphics
+
+service vendor.audio-hal-2-0 /vendor/bin/hw/android.hardware.audio@5.0-service-mediatek
+    class hal
+    user audioserver
+    group audio camera drmrpc inet media mediadrm net_bt net_bt_admin net_bw_acct wakelock system sdcard_rw
+    capabilities BLOCK_SUSPEND SYS_NICE
+    ioprio rt 4
+    writepid /dev/cpuset/foreground/tasks /dev/stune/foreground/tasks
+    oneshot
+    interface android.hardware.audio@5.0::IDevicesFactory default
+
+service camerahalserver /vendor/bin/hw/camerahalserver
+    class main
+    user cameraserver
+    group audio camera input drmrpc sdcard_rw system media graphics
+    ioprio rt 4
+    capabilities SYS_NICE
+    writepid /dev/cpuset/camera-daemon/tasks /dev/stune/top-app/tasks

@@ -1,0 +1,52 @@
+# LOKMAT APPLLP 5 MAX (C17S) filesystem table.
+#
+# Derived from factory /vendor/etc/fstab.mt6765. Changes from factory:
+#  - system: GSI avb_keys removed (the chain is verified with the project keys).
+#  - /metadata: mounted from the GPT "metadata" partition (factory used md_udc).
+#  - /data: fileencryption names both modes, aes-256-xts:aes-256-cts (factory
+#    gave aes-256-xts and set ro.crypto.volume.filenames_mode=aes-256-cts).
+#  - md1dsp, md1arm7, md3img and odmdtbo removed: they are not in the GPT.
+#
+# <src>                                          <mnt_point>            <type> <mnt_flags>                                              <fs_mgr_flags>
+
+system                                           /system                ext4   ro                                                       wait,avb=vbmeta_system,logical,first_stage_mount
+vendor                                           /vendor                ext4   ro                                                       wait,avb,logical,first_stage_mount
+product                                          /product               ext4   ro                                                       wait,avb,logical,first_stage_mount
+
+/dev/block/platform/bootdevice/by-name/metadata  /metadata              ext4   noatime,nosuid,nodev,discard                             wait,formattable,first_stage_mount
+
+/dev/block/platform/bootdevice/by-name/userdata  /data                  ext4   noatime,nosuid,nodev,noauto_da_alloc,errors=panic        wait,check,quota,reservedsize=128M,formattable,resize,checkpoint=block,fileencryption=aes-256-xts:aes-256-cts
+/dev/block/platform/bootdevice/by-name/cache     /cache                 ext4   noatime,nosuid,nodev,noauto_da_alloc,discard             wait,check,formattable
+
+/dev/block/platform/bootdevice/by-name/protect1  /mnt/vendor/protect_f  ext4   noatime,nosuid,nodev,noauto_da_alloc,commit=1,nodelalloc wait,check,formattable
+/dev/block/platform/bootdevice/by-name/protect2  /mnt/vendor/protect_s  ext4   noatime,nosuid,nodev,noauto_da_alloc,commit=1,nodelalloc wait,check,formattable
+/dev/block/platform/bootdevice/by-name/nvdata    /mnt/vendor/nvdata     ext4   noatime,nosuid,nodev,noauto_da_alloc,discard             wait,check,formattable
+/dev/block/platform/bootdevice/by-name/nvcfg     /mnt/vendor/nvcfg      ext4   noatime,nosuid,nodev,noauto_da_alloc,commit=1,nodelalloc wait,check,formattable
+
+/devices/platform/externdevice*                  auto                   auto   defaults                                                 voldmanaged=sdcard1:auto,encryptable=userdata
+/devices/platform/mt_usb*                        auto                   vfat   defaults                                                 voldmanaged=usbotg:auto
+
+/dev/block/platform/bootdevice/by-name/frp       /persistent            emmc   defaults                                                 defaults
+/dev/block/platform/bootdevice/by-name/nvram     /nvram                 emmc   defaults                                                 defaults
+/dev/block/platform/bootdevice/by-name/proinfo   /proinfo               emmc   defaults                                                 defaults
+/dev/block/platform/bootdevice/by-name/lk        /bootloader            emmc   defaults                                                 defaults
+/dev/block/platform/bootdevice/by-name/lk2       /bootloader2           emmc   defaults                                                 defaults
+/dev/block/platform/bootdevice/by-name/para      /misc                  emmc   defaults                                                 defaults
+/dev/block/platform/bootdevice/by-name/boot      /boot                  emmc   defaults                                                 first_stage_mount,nofail
+/dev/block/platform/bootdevice/by-name/recovery  /recovery              emmc   defaults                                                 first_stage_mount,nofail
+/dev/block/platform/bootdevice/by-name/vbmeta_vendor /vbmeta_vendor     emmc   defaults                                                 first_stage_mount,nofail
+/dev/block/platform/bootdevice/by-name/vbmeta_system /vbmeta_system     emmc   defaults                                                 first_stage_mount,nofail,avb=vbmeta
+/dev/block/platform/bootdevice/by-name/logo      /logo                  emmc   defaults                                                 defaults
+/dev/block/platform/bootdevice/by-name/expdb     /expdb                 emmc   defaults                                                 defaults
+/dev/block/platform/bootdevice/by-name/seccfg    /seccfg                emmc   defaults                                                 defaults
+/dev/block/platform/bootdevice/by-name/tee1      /tee1                  emmc   defaults                                                 defaults
+/dev/block/platform/bootdevice/by-name/tee2      /tee2                  emmc   defaults                                                 defaults
+/dev/block/platform/bootdevice/by-name/scp1      /scp1                  emmc   defaults                                                 defaults
+/dev/block/platform/bootdevice/by-name/scp2      /scp2                  emmc   defaults                                                 defaults
+/dev/block/platform/bootdevice/by-name/sspm_1    /sspm_1                emmc   defaults                                                 defaults
+/dev/block/platform/bootdevice/by-name/sspm_2    /sspm_2                emmc   defaults                                                 defaults
+/dev/block/platform/bootdevice/by-name/md1img    /md1img                emmc   defaults                                                 defaults
+/dev/block/platform/bootdevice/by-name/spmfw     /spmfw                 emmc   defaults                                                 defaults
+/dev/block/platform/bootdevice/by-name/boot_para /boot_para             emmc   defaults                                                 defaults
+/dev/block/platform/bootdevice/by-name/dtbo      /dtbo                  emmc   defaults                                                 defaults
+/dev/block/platform/bootdevice/by-name/vbmeta    /vbmeta                emmc   defaults                                                 defaults

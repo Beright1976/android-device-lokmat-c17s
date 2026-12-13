@@ -1,0 +1,41 @@
+# LOKMAT APPLLP 5 MAX (C17S) battery, thermal and power services.
+# Service definitions are the factory definitions (factory /vendor/etc/init/
+# fuelgauged_init.rc, fuelgauged_nvram_init.rc, init.thermal.rc,
+# init.thermal_manager.rc, init.thermalloadalgod.rc,
+# vendor.mediatek.hardware.mtkpower@1.0-service.rc).
+
+service fuelgauged /vendor/bin/fuelgauged
+    class core
+    user system
+    group system
+
+service fuelgauged_nvram /vendor/bin/fuelgauged_nvram
+    class main
+    user system
+    group system
+    oneshot
+
+service thermal_manager /vendor/bin/thermal_manager
+    class main
+    user root
+    group system
+    oneshot
+
+service thermal /vendor/bin/thermal
+    class main
+    user system
+    group system
+
+service thermalloadalgod /vendor/bin/thermalloadalgod
+    class main
+    user system
+    group system
+
+service power-hal-1-0 /vendor/bin/hw/vendor.mediatek.hardware.mtkpower@1.0-service
+    class hal
+    capabilities NET_ADMIN NET_RAW SYS_MODULE
+    user system
+    group system readproc wifi media media_rw camera audio
+
+on property:vold.decrypt=trigger_shutdown_framework
+    setprop vendor.powerhal.init 0
