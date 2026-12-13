@@ -171,3 +171,29 @@ BOARD_AVB_VBMETA_VENDOR_ROLLBACK_INDEX_LOCATION := 4
 BOARD_VNDK_VERSION := current
 DEVICE_MANIFEST_FILE := $(DEVICE_PATH)/vintf/manifest.xml
 DEVICE_MATRIX_FILE := $(DEVICE_PATH)/vintf/compatibility_matrix.xml
+
+# ---------------------------------------------------------------------------
+# Display: SurfaceFlinger configstore values of the factory
+# /vendor/bin/hw/android.hardware.configstore@1.1-service (sha256
+# fbe1c2ebe48cfb36250cf4ac0a911384a54dd75308c00839d77d7f383026b46a), read from its ISurfaceFlingerConfigs
+# vtable (0x40b0-0x4110) and getters. Specified values: vsync offsets
+# 8300000 ns (0x31f8, both slots), present-time offset 0 (0x3458),
+# HWC for RGB-to-YUV true (0x33e0), framebuffer acquired buffers 3 (0x32e8).
+# Every other getter returns the AOSP default (wide color false, HDR false,
+# sync framework true, allocator service false, context priority, VR
+# flinger, virtual display size and display orientation unspecified).
+# ---------------------------------------------------------------------------
+VSYNC_EVENT_PHASE_OFFSET_NS := 8300000
+SF_VSYNC_EVENT_PHASE_OFFSET_NS := 8300000
+TARGET_FORCE_HWC_FOR_VIRTUAL_DISPLAYS := true
+NUM_FRAMEBUFFER_SURFACE_BUFFERS := 3
+
+# ---------------------------------------------------------------------------
+# Connectivity.
+# ---------------------------------------------------------------------------
+# Default Bluetooth adapter name (bluetooth/bdroid_buildcfg.h).
+BOARD_BLUETOOTH_BDROID_BUILDCFG_INCLUDE_DIR := $(DEVICE_PATH)/bluetooth
+
+# AOSP hostapd over nl80211 with no driver private library, as the factory
+# /vendor/bin/hw/hostapd (DT_NEEDED has no private library; "driver=nl80211").
+BOARD_HOSTAPD_DRIVER := NL80211
