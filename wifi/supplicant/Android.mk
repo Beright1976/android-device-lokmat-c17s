@@ -41,6 +41,7 @@ L_CFLAGS += -Wall -Werror -Wno-unused-parameter -Wno-macro-redefined
 include $(CLEAR_VARS)
 LOCAL_MODULE := lib_driver_cmd_mt66xx
 LOCAL_VENDOR_MODULE := true
+LOCAL_SANITIZE := cfi
 LOCAL_CFLAGS := $(L_CFLAGS)
 LOCAL_SRC_FILES := driver_cmd_nl80211.c
 LOCAL_C_INCLUDES := \

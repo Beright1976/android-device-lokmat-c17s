@@ -135,6 +135,7 @@ BOARD_SUPER_PARTITION_SIZE := 4294967296
 BOARD_SUPER_PARTITION_GROUPS := main
 BOARD_MAIN_SIZE := 4292870144
 BOARD_MAIN_PARTITION_LIST := system vendor product
+BOARD_BUILD_SUPER_IMAGE_BY_DEFAULT := true
 
 # ---------------------------------------------------------------------------
 # Recovery.
@@ -179,6 +180,7 @@ BOARD_AVB_VBMETA_VENDOR_ROLLBACK_INDEX_LOCATION := 4
 # Treble.
 # ---------------------------------------------------------------------------
 BOARD_VNDK_VERSION := current
+BOARD_PROPERTY_OVERRIDES_SPLIT_ENABLED := true
 DEVICE_MANIFEST_FILE := $(DEVICE_PATH)/vintf/manifest.xml
 DEVICE_MATRIX_FILE := $(DEVICE_PATH)/vintf/compatibility_matrix.xml
 
@@ -197,6 +199,14 @@ VSYNC_EVENT_PHASE_OFFSET_NS := 8300000
 SF_VSYNC_EVENT_PHASE_OFFSET_NS := 8300000
 TARGET_FORCE_HWC_FOR_VIRTUAL_DISPLAYS := true
 NUM_FRAMEBUFFER_SURFACE_BUFFERS := 3
+
+# ---------------------------------------------------------------------------
+# Audio.
+# AOSP 10 requires the XML audio policy format; the retained factory XML
+# policy files (/vendor/etc/audio_policy_configuration.xml and siblings) are
+# installed by vendor/lokmat/c17s/c17s-vendor.mk.
+# ---------------------------------------------------------------------------
+USE_XML_AUDIO_POLICY_CONF := 1
 
 # ---------------------------------------------------------------------------
 # Connectivity.
