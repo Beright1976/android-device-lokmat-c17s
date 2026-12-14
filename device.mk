@@ -50,11 +50,11 @@ PRODUCT_PACKAGES += \
     android.hardware.graphics.mapper@2.0-impl-2.1 \
     android.hardware.health@2.0-service \
     android.hardware.keymaster@4.0-service \
+    android.hardware.media.omx@1.0-service \
     android.hardware.vibrator@1.0-impl \
     android.hardware.vibrator@1.0-service \
     android.hardware.usb@1.0-service \
-    vibrator.default \
-    hostapd
+    vibrator.default
 
 # HALs written for this device (gatekeeper/, light/, thermal/).
 PRODUCT_PACKAGES += \
@@ -88,6 +88,13 @@ PRODUCT_PACKAGES += \
     libldnhncr \
     libreverbwrapper \
     libvisualizer
+
+# Open-source AOSP software OMX media codecs and hardware-exact media profiles.
+PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/configs/media/media_codecs.xml:$(TARGET_COPY_OUT_VENDOR)/etc/media_codecs.xml \
+    $(LOCAL_PATH)/configs/media/media_profiles_V1_0.xml:$(TARGET_COPY_OUT_VENDOR)/etc/media_profiles_V1_0.xml \
+    frameworks/av/media/libstagefright/data/media_codecs_google_audio.xml:$(TARGET_COPY_OUT_VENDOR)/etc/media_codecs_google_audio.xml \
+    frameworks/av/media/libstagefright/data/media_codecs_google_video.xml:$(TARGET_COPY_OUT_VENDOR)/etc/media_codecs_google_video.xml
 
 # Display: 480x640 panel, factory ro.sf.lcd_density=160 (mdpi).
 PRODUCT_AAPT_CONFIG := normal mdpi

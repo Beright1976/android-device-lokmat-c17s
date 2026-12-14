@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!--
+    LOKMAT APPLLP 5 MAX (C17S) OMX media codec configuration.
+    Uses AOSP open-source software OMX codecs only (no proprietary MTK OMX blobs).
+-->
+<MediaCodecs>
+    <Settings>
+        <Setting name="max-video-encoder-input-buffers" value="9" />
+    </Settings>
+    <Include href="media_codecs_google_audio.xml" />
+    <Include href="media_codecs_google_video.xml" />
+</MediaCodecs>
