@@ -1,0 +1,4 @@
+service c17s_keyd /vendor/bin/c17s_keyd
+    class main
+    user system
+    group system input

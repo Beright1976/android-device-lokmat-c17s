@@ -1,0 +1,10 @@
+# Minimal vendor policy for c17s_keyd (keyd/): grabs /dev/input/event*
+# (mtk-kpd) and re-emits events through /dev/uinput (uhid_device).
+type c17s_keyd, domain;
+type c17s_keyd_exec, exec_type, vendor_file_type, file_type;
+
+init_daemon_domain(c17s_keyd)
+
+allow c17s_keyd input_device:dir r_dir_perms;
+allow c17s_keyd input_device:chr_file { getattr ioctl open read };
+allow c17s_keyd uhid_device:chr_file { getattr ioctl open write };
