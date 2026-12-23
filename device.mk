@@ -73,10 +73,6 @@ PRODUCT_PACKAGES += \
 PRODUCT_PACKAGES += \
     thermald
 
-# Physical keypad gesture daemon (keyd/: double-tap Back -> Recents).
-PRODUCT_PACKAGES += \
-    c17s_keyd
-
 # Audio: effects HAL and the AOSP modules and effect libraries named by the
 # retained factory audio_policy_configuration.xml and audio_effects.xml.
 PRODUCT_PACKAGES += \

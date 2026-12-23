@@ -1,6 +1,4 @@
-# Executables built in this device tree. The domains are the AOSP ones,
-# except c17s_keyd which runs in its own minimal vendor domain.
-/(vendor|system/vendor)/bin/c17s_keyd                                                 u:object_r:c17s_keyd_exec:s0
+# Executables built in this device tree. The domains are the AOSP ones.
 /(vendor|system/vendor)/bin/hw/android\.hardware\.gatekeeper@1\.0-service\.software    u:object_r:hal_gatekeeper_default_exec:s0
 /(vendor|system/vendor)/bin/hw/android\.hardware\.light@2\.0-service\.c17s             u:object_r:hal_light_default_exec:s0
 /(vendor|system/vendor)/bin/hw/android\.hardware\.thermal@1\.0-service\.c17s           u:object_r:hal_thermal_default_exec:s0
