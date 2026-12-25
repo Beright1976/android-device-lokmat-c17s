@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Enable software navigation bar and System Navigation settings. -->
+    <bool name="config_showNavigationBar">true</bool>
+
+    <!-- Default to full Gestural navigation (0=3-button, 1=2-button, 2=gestural). -->
+    <integer name="config_navBarInteractionMode">2</integer>
+
+    <!-- Expose swipe-up / gesture navigation controls in Settings. -->
+    <bool name="config_swipe_up_gesture_setting_available">true</bool>
+</resources>

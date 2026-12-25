@@ -97,8 +97,15 @@ public:
         return (time.tv_sec * 1000) + (time.tv_nsec / 1000 / 1000);
     }
 
+    // Android 10 system/core/gatekeeperd/gatekeeperd.cpp (lines 183, 284)
+    // treats any password_handle_t with hardware_backed == false when a HIDL
+    // IGatekeeper HAL (hw_device != nullptr) is registered as a legacy
+    // in-daemon handle and forces STATUS_REENROLL, causing infinite recursion
+    // in SyntheticPasswordManager.verifyChallenge(). Like the factory MTK
+    // software Gatekeeper (libSoftGatekeeper.so @ 0x3cc8), set this internal
+    // handle flag true so Android 10 gatekeeperd routes verify() to this HAL.
     virtual bool IsHardwareBacked() const {
-        return false;
+        return true;
     }
 
     virtual bool GetFailureRecord(uint32_t uid, secure_id_t user_id, failure_record_t *record,

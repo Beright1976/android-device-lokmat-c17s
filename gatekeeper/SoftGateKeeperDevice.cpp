@@ -87,7 +87,8 @@ Return<void> SoftGateKeeperDevice::enroll(uint32_t uid,
     } else if (response.error != ERROR_NONE) {
         _hidl_cb({GatekeeperStatusCode::ERROR_GENERAL_FAILURE, 0, {}});
     } else {
-        _hidl_cb({GatekeeperStatusCode::STATUS_OK, response.retry_timeout,
+        // Android 10 GateKeeperMessage() leaves retry_timeout uninitialized on ERROR_NONE.
+        _hidl_cb({GatekeeperStatusCode::STATUS_OK, 0,
                   sized_buffer2hidl_vec(response.enrolled_password_handle)});
     }
     return {};
@@ -116,9 +117,10 @@ Return<void> SoftGateKeeperDevice::verify(uint32_t uid, uint64_t challenge,
     } else if (response.error != ERROR_NONE) {
         _hidl_cb({GatekeeperStatusCode::ERROR_GENERAL_FAILURE, 0, {}});
     } else {
+        // Android 10 GateKeeperMessage() leaves retry_timeout uninitialized on ERROR_NONE.
         _hidl_cb({response.request_reenroll ? GatekeeperStatusCode::STATUS_REENROLL
                                             : GatekeeperStatusCode::STATUS_OK,
-                  response.retry_timeout, sized_buffer2hidl_vec(response.auth_token)});
+                  0, sized_buffer2hidl_vec(response.auth_token)});
     }
     return {};
 }

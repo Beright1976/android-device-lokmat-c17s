@@ -100,6 +100,9 @@ PRODUCT_COPY_FILES += \
 PRODUCT_AAPT_CONFIG := normal mdpi
 PRODUCT_AAPT_PREF_CONFIG := mdpi
 
+# Resource overlays (navigation bar, full gesture navigation, pill-free gestural mode).
+DEVICE_PACKAGE_OVERLAYS += $(LOCAL_PATH)/overlay
+
 # Platform features: the factory /vendor/etc/permissions set, from AOSP 10
 # frameworks/native/data/etc (docs/config_dispositions.md).
 PRODUCT_COPY_FILES += \

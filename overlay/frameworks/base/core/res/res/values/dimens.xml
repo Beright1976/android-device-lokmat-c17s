@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Keep gestural frame inset at 0dp while retaining a 28dp bottom gesture trigger zone. -->
+    <dimen name="navigation_bar_frame_height">0dp</dimen>
+    <dimen name="navigation_bar_gesture_height">28dp</dimen>
+</resources>
